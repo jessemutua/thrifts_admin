@@ -3,6 +3,7 @@
 import { adminCall, sessionCall } from './portalApi';
 import type {
   AdminVertical, AppSettings, AppVersions, FeedbackPage, Metrics, OnlineStores, Overview, Person, PlanChange, ShopDetail, ShopListPage, ShopNote,
+  SiteQuestion, SiteQuestionPage,
   VerticalTemplate,
 } from '../types/adminTypes';
 
@@ -54,6 +55,14 @@ export const deleteNoteRequest = (noteId: string) => adminCall<unknown>('DELETE'
 // ---- people, feedback, app ----
 export const getPeople = (q: string) => adminCall<{ people: Person[]; error?: string }>('GET', `/admin/people?q=${enc(q)}`);
 export const getFeedback = (days: number) => adminCall<FeedbackPage>('GET', `/admin/feedback?days=${days}`);
+
+// ---- questions asked on the marketing site ----
+export const getSiteQuestions = (status: string) =>
+  adminCall<SiteQuestionPage>('GET', `/admin/site-questions${status && status !== 'all' ? `?status=${enc(status)}` : ''}`);
+// answer: text puts it on the site answered; '' clears the answer and leaves it on the site, waiting.
+// status: 'shown' puts an unanswered one on the site, 'hidden' takes it off, 'new' puts it back in the inbox.
+export const saveSiteQuestion = (id: string, body: { answer?: string | null; status?: string }) =>
+  adminCall<{ ok: boolean; question: SiteQuestion }>('PUT', `/admin/site-questions/${enc(id)}`, body);
 export const getAppSettings = () => adminCall<AppSettings>('GET', '/admin/app-settings');
 export const saveAppSettings = (v: AppVersions) => adminCall<AppSettings>('PUT', '/admin/app-settings', v);
 

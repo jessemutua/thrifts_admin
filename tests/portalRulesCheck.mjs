@@ -97,6 +97,20 @@ check('vertical: a blank form says what is missing', vf.formProblems(vf.blankFor
 check('vertical: one choice is not enough', vf.formProblems({ ...form, fields: [{ ...vf.emptyField(), key: 'x1', label: 'X', type: 'select', choices: 'Only' }] }).some((x) => x.includes('two choices')));
 check('vertical: at most 3 card fields', vf.toggleIn(['a', 'b', 'c'], 'd', 3).length === 3 && vf.toggleIn(['a', 'b'], 'a').join() === 'b');
 
+// The questions inbox builds two text keys at run time, so the scan above cannot see them. A missing one would
+// show the raw key on screen, which is how a typo reaches the portal unnoticed.
+for (const f of ['new', 'shown', 'answered', 'hidden', 'all']) {
+  check(`questions: the ${f} filter has a label`, t(`questions.filter.${f}`) !== `questions.filter.${f}`);
+}
+for (const st of ['new', 'shown', 'answered', 'hidden']) {
+  check(`questions: the ${st} status has a tag`, t(`questions.tag.${st}`) !== `questions.tag.${st}`);
+}
+check('questions: the from-line takes the source', t('questions.from', { source: 'ads' }).includes('ads'));
+// The gate is the whole safety story of this screen: a stranger's typing never reaches the site on its own.
+check('questions: the screen states that nothing publishes by itself', /not on the site until you put it there/i.test(t('questions.gateNote')));
+check('questions: there is no button that publishes everything at once',
+  !/publish all|approve all|show all/i.test(readFileSync(join(SRC, 'features', 'questions', 'screens', 'QuestionsScreen.tsx'), 'utf8')));
+
 // No two files in the portal share a name (Chief's rule)
 const names = files(SRC).map((x) => x.split(/[\\/]/).pop().replace(/\.\w+$/, '').toLowerCase());
 const dupes = names.filter((n, i) => names.indexOf(n) !== i);

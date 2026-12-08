@@ -17,6 +17,7 @@ const NAV = [
   { to: '/shops', label: t('nav.shops'), Icon: ShopIcon, end: false },
   { to: '/people', label: t('nav.people'), Icon: PeopleIcon, end: false },
   { to: '/feedback', label: t('nav.feedback'), Icon: ChatIcon, end: false },
+  { to: '/questions', label: t('nav.questions'), Icon: ChatIcon, end: false },
   { to: '/verticals', label: t('nav.verticals'), Icon: GridIcon, end: false },
   { to: '/app', label: t('nav.app'), Icon: PhoneIcon, end: false },
 ];

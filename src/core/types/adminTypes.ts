@@ -177,3 +177,24 @@ export type AdminVertical = {
   settings: VerticalSettings;
 };
 export type VerticalTemplate = Omit<AdminVertical, 'builtIn' | 'shopCount'>;
+
+// A question asked from the FAQs on thrifts.co.ke, as the inbox shows it.
+// status: new (inbox only) | shown (on the site, waiting for an answer) | answered | hidden (kept, never shown)
+export type SiteQuestionStatus = 'new' | 'shown' | 'answered' | 'hidden';
+export type SiteQuestion = {
+  id: string;
+  question: string;        // exactly as the person typed it
+  contact: string | null;  // a phone or email, if they left one
+  source: string;          // where on the web they came from
+  status: SiteQuestionStatus;
+  answer: string | null;
+  answered: boolean;
+  onSite: boolean;         // whether it is visible in the site's FAQs right now
+  createdAt: string;
+  answeredAt: string | null;
+};
+export type SiteQuestionPage = {
+  ok: boolean;
+  questions: SiteQuestion[];
+  counts: { total: number; waiting: number; onSite: number };
+};

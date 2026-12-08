@@ -12,6 +12,7 @@ import { ShopListScreen } from './features/shops/screens/ShopListScreen';
 import { ShopDetailScreen } from './features/shops/screens/ShopDetailScreen';
 import { PeopleScreen } from './features/people/screens/PeopleScreen';
 import { FeedbackScreen } from './features/feedback/screens/FeedbackScreen';
+import { QuestionsScreen } from './features/questions/screens/QuestionsScreen';
 import { MetricsScreen } from './features/metrics/screens/MetricsScreen';
 import { OnlineStoresScreen } from './features/online/screens/OnlineStoresScreen';
 import { AppSettingsScreen } from './features/appSettings/screens/AppSettingsScreen';
@@ -32,6 +33,7 @@ function Gate() {
         <Route path="shops/:shopId" element={<ShopDetailScreen />} />
         <Route path="people" element={<PeopleScreen />} />
         <Route path="feedback" element={<FeedbackScreen />} />
+        <Route path="questions" element={<QuestionsScreen />} />
         <Route path="verticals" element={<VerticalListScreen />} />
         <Route path="verticals/:key" element={<VerticalEditorScreen />} />
         <Route path="app" element={<AppSettingsScreen />} />
