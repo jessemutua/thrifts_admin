@@ -10,6 +10,7 @@ import * as v from '../src/core/rules/versionRules.ts';
 import { t } from '../src/text/portalText.ts';
 import { metricsSummary, growthText } from '../src/core/rules/metricsSummary.ts';
 import * as vf from '../src/core/rules/verticalFormRules.ts';
+import * as site from '../src/core/rules/siteRules.ts';
 
 let failed = 0;
 function check(name, ok, detail = '') {
@@ -115,6 +116,17 @@ check('questions: there is no button that publishes everything at once',
 const names = files(SRC).map((x) => x.split(/[\\/]/).pop().replace(/\.\w+$/, '').toLowerCase());
 const dupes = names.filter((n, i) => names.indexOf(n) !== i);
 check('no two files share a name', dupes.length === 0, dupes.join(', '));
+
+// ---- Website tab ----
+check('website: every page the site draws has a name', ['/', '/shop', '/pos-system-kenya', '/inventory-management', '/online-shop-kenya', '/sell-on-social-media', '/mpesa-reconciliation'].every((pth) => site.pageLabel(pth) !== pth));
+check('website: an unknown page shows its address', site.pageLabel('/something-new') === '/something-new');
+check('website: platforms have names, an unknown one shows as itself', site.platformLabel('ios') === 'iPhone' && site.platformLabel('linux') === 'linux');
+check('website: download rate', site.downloadRate(400, 12) === '3.0%' && site.downloadRate(0, 0) === null);
+check('website: the three period buttons have words (built at run time)', [7, 30, 90].every((d) => t(`website.days${d}`) !== `website.days${d}`));
+check('website: the waiting list is read only by this screen', (() => {
+  const files = (dir) => readdirSync(dir).flatMap((n) => { const full = join(dir, n); return statSync(full).isDirectory() ? files(full) : [full]; });
+  return files(join(fileURLToPath(new URL('..', import.meta.url)), 'src', 'features')).filter((x) => /getSiteNotify/.test(readFileSync(x, 'utf8'))).every((x) => /features[\\/]website[\\/]/.test(x));
+})());
 
 console.log(failed === 0 ? 'ALL PASS' : `${failed} FAIL`);
 process.exit(failed === 0 ? 0 : 1);

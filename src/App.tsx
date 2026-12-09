@@ -15,6 +15,7 @@ import { FeedbackScreen } from './features/feedback/screens/FeedbackScreen';
 import { QuestionsScreen } from './features/questions/screens/QuestionsScreen';
 import { MetricsScreen } from './features/metrics/screens/MetricsScreen';
 import { OnlineStoresScreen } from './features/online/screens/OnlineStoresScreen';
+import { WebsiteScreen } from './features/website/screens/WebsiteScreen';
 import { AppSettingsScreen } from './features/appSettings/screens/AppSettingsScreen';
 import { VerticalListScreen } from './features/verticals/screens/VerticalListScreen';
 import { VerticalEditorScreen } from './features/verticals/screens/VerticalEditorScreen';
@@ -29,6 +30,7 @@ function Gate() {
         <Route index element={<HomeScreen />} />
         <Route path="metrics" element={<MetricsScreen />} />
         <Route path="online" element={<OnlineStoresScreen />} />
+        <Route path="website" element={<WebsiteScreen />} />
         <Route path="shops" element={<ShopListScreen />} />
         <Route path="shops/:shopId" element={<ShopDetailScreen />} />
         <Route path="people" element={<PeopleScreen />} />

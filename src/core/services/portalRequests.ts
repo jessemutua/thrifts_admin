@@ -3,7 +3,7 @@
 import { adminCall, sessionCall } from './portalApi';
 import type {
   AdminVertical, AppSettings, AppVersions, FeedbackPage, Metrics, OnlineStores, Overview, Person, PlanChange, ShopDetail, ShopListPage, ShopNote,
-  SiteQuestion, SiteQuestionPage,
+  SiteQuestion, SiteQuestionPage, SiteFunnel, NotifyList,
   VerticalTemplate,
 } from '../types/adminTypes';
 
@@ -63,6 +63,9 @@ export const getSiteQuestions = (status: string) =>
 // status: 'shown' puts an unanswered one on the site, 'hidden' takes it off, 'new' puts it back in the inbox.
 export const saveSiteQuestion = (id: string, body: { answer?: string | null; status?: string }) =>
   adminCall<{ ok: boolean; question: SiteQuestion }>('PUT', `/admin/site-questions/${enc(id)}`, body);
+// ---- the marketing site: visits, downloads and notify-me per source, and the phone-app waiting list ----
+export const getSiteFunnel = (days: number) => adminCall<SiteFunnel>('GET', `/admin/site-funnel?days=${days}`);
+export const getSiteNotify = () => adminCall<NotifyList>('GET', '/admin/site-notify?limit=500');
 export const getAppSettings = () => adminCall<AppSettings>('GET', '/admin/app-settings');
 export const saveAppSettings = (v: AppVersions) => adminCall<AppSettings>('PUT', '/admin/app-settings', v);
 

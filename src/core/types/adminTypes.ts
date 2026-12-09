@@ -198,3 +198,17 @@ export type SiteQuestionPage = {
   questions: SiteQuestion[];
   counts: { total: number; waiting: number; onSite: number };
 };
+
+// ---- the marketing site (thrifts.co.ke): GET /admin/site-funnel and /admin/site-notify ----
+export type SiteFunnel = {
+  ok: boolean;
+  days: number;
+  since: string;
+  sources: { source: string; visits: number; downloads: number; notifies: number }[];
+  totals: { visits: number; downloads: number; notifies: number };
+  downloadsByPlatform: { platform: string; count: number }[];
+  visitsByPage?: { path: string; visits: number }[]; // absent until reja is deployed with it
+};
+
+export type NotifyRow = { contact: string; source: string; createdAt: string };
+export type NotifyList = { ok: boolean; waiting: number; rows: NotifyRow[] };
